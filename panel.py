@@ -33,6 +33,10 @@ POLL_MS = 200         # как часто обновлять журнал/ста
 PROGRAM_FILE = bot.HERE / "panel.py"
 UCI_PROFILE = bot.BASE + "/profile/students/"
 
+# Наш сайт (GitHub Pages) — ссылка в шапке панели
+SITE_URL = "https://aleksejyanover.github.io/uchi-bot/"
+SITE_REPO = "https://github.com/aleksejyanover/uchi-bot"
+
 GREEN = "#1a7f37"
 GREEN_BG = "#d6f5dd"
 RED_BG = "#fde3e3"
@@ -259,17 +263,26 @@ class Panel:
 
         link = tk.Label(
             head,
-            text=str(PROGRAM_FILE),
+            text=SITE_URL,
             bg="#f6f7f9", fg="#0b57d0", font=("Helvetica", 13, "underline"), cursor="hand2",
         )
         link.pack(anchor="w", pady=(2, 0))
-        link.bind("<Button-1>", lambda e: self.open_program())
+        link.bind("<Button-1>", lambda e: self.open_site())
         link.bind("<Enter>", lambda e: link.configure(fg="#6b17d0"))
         link.bind("<Leave>", lambda e: link.configure(fg="#0b57d0"))
 
         sub = tk.Frame(head, bg="#f6f7f9")
         sub.pack(anchor="w", pady=(2, 0))
-        tk.Label(sub, text="что делаем:", bg="#f6f7f9", fg="#777",
+        tk.Label(sub, text="на компьютере:", bg="#f6f7f9", fg="#777",
+                 font=("Helvetica", 10)).pack(side="left")
+        local = tk.Label(sub, text=str(PROGRAM_FILE), bg="#f6f7f9", fg="#0b57d0",
+                         font=("Helvetica", 10, "underline"), cursor="hand2")
+        local.pack(side="left", padx=(4, 0))
+        local.bind("<Button-1>", lambda e: self.open_program())
+        local.bind("<Enter>", lambda e: local.configure(fg="#6b17d0"))
+        local.bind("<Leave>", lambda e: local.configure(fg="#0b57d0"))
+
+        tk.Label(sub, text="   что делаем:", bg="#f6f7f9", fg="#777",
                  font=("Helvetica", 10)).pack(side="left")
         uci = tk.Label(sub, text=UCI_PROFILE, bg="#f6f7f9", fg="#0b57d0",
                        font=("Helvetica", 10, "underline"), cursor="hand2")
@@ -393,6 +406,13 @@ class Panel:
 
     def on_stop_rewards(self):
         self.worker.stop_rewards()
+
+    def open_site(self):
+        try:
+            webbrowser.open(SITE_URL)
+            bot.log.info("открыт наш сайт: %s", SITE_URL)
+        except Exception as e:
+            bot.log.warning("не удалось открыть сайт: %s", e)
 
     def open_program(self):
         try:
