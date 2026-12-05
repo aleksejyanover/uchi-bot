@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наша новая программа — бот для uchi.ru</title>
+<style>
+  :root { --accent:#0b57d0; --green:#1a7f37; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+         background:#f6f7f9; color:#1c1f23; line-height:1.6; }
+  header { background:#fff; border-bottom:1px solid #e3e6ea; padding:28px 20px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px 60px; }
+  h1 { margin:0 0 6px; font-size:30px; }
+  h2 { margin-top:34px; font-size:21px; border-bottom:2px solid #e3e6ea; padding-bottom:6px; }
+  .sub { color:#666; font-size:15px; }
+  a { color:var(--accent); }
+  .card { background:#fff; border:1px solid #e3e6ea; border-radius:12px;
+          padding:16px 18px; margin:14px 0; }
+  .btn { display:inline-block; margin:6px 8px 6px 0; padding:10px 16px; border-radius:9px;
+         background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  .btn.green { background:var(--green); }
+  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  code, pre { font-family:Menlo,Consolas,monospace; background:#eef1f5; border-radius:6px; }
+  code { padding:2px 6px; }
+  pre { padding:14px; overflow:auto; font-size:14px; }
+  ul.steps li { margin-bottom:8px; }
+  .tag { display:inline-block; background:#e8f0fe; color:#0b57d0; border-radius:999px;
+         padding:2px 10px; font-size:13px; margin-right:6px; }
+  footer { color:#888; font-size:13px; margin-top:40px; }
+  .muted { color:#666; font-size:14px; }
+  .warn { background:#fff6e5; border:1px solid #ffd88a; border-radius:10px; padding:12px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:24px">
+    <h1>Наша новая программа</h1>
+    <div class="sub">Бот для <a href="https://uchi.ru/profile/students/">uchi.ru</a>:
+      заходит в аккаунт, забирает ежедневные призы и постоянно решает карточки (по 10 в уроке).</div>
+    <div style="margin-top:14px">
+      <span class="tag">Python 3.9</span><span class="tag">Playwright</span>
+      <span class="tag">кнопки вкл/выкл</span><span class="tag">фоновый режим</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <b>Скачать программу</b>
+    <div style="margin-top:8px">
+      <a class="btn" href="https://github.com/aleksejyanover/uchi-bot/raw/main/panel.py">panel.py — панель с кнопками</a>
+      <a class="btn" href="https://github.com/aleksejyanover/uchi-bot/raw/main/bot.py">bot.py — движок бота</a>
+      <a class="btn ghost" href="https://github.com/aleksejyanover/uchi-bot/raw/main/config.example.json">config.example.json</a>
+      <a class="btn ghost" href="https://github.com/aleksejyanover/uchi-bot/raw/main/README.md">README.md</a>
+      <a class="btn ghost" href="https://github.com/aleksejyanover/uchi-bot">весь проект на GitHub</a>
+    </div>
+  </div>
+
+  <h2>Что умеет</h2>
+  <ul class="steps">
+    <li><b>▶ Начать / ■ Закончить решение карточек</b> — главные кнопки панели.</li>
+    <li><b>▶ Начать / ■ Закончить забирание ежедневных призов</b> — те же кнопки ниже,
+        для подарков, яиц, бонусов и алмазов.</li>
+    <li>Работает <b>в фоновом режиме</b>: окно можно свернуть — браузер продолжит работать.</li>
+    <li>Нижняя часть окна — живой <b>журнал</b> всего, что делает программа.</li>
+    <li>Верный ответ берётся прямо из страницы карточки (<code>data-right="true"</code>), ИИ не нужен.</li>
+  </ul>
+
+  <h2>Как запустить</h2>
+  <pre>git clone https://github.com/aleksejyanover/uchi-bot.git
+cd uchi-bot
+python3 -m venv .venv
+./.venv/bin/pip install playwright
+./.venv/bin/playwright install chromium
+cp config.example.json config.json   # вписать свой логин и пароль
+./.venv/bin/python panel.py</pre>
+  <p class="muted">Аналогично можно запустить без окна: <code>./.venv/bin/python bot.py</code>.</p>
+
+  <div class="warn">
+    <b>Важно:</b> файл <code>config.json</code> с настоящим логином и паролем в репозиторий
+    <u>не загружается</u> (закрыт через <code>.gitignore</code>) — пароль остаётся только на вашем компьютере.
+    Автозапуск: <code>./install.sh</code>.
+  </div>
+
+  <footer>
+    Проект: <a href="https://github.com/aleksejyanover/uchi-bot">github.com/aleksejyanover/uchi-bot</a>
+    · Сайт: <a href="https://aleksejyanover.github.io/uchi-bot/">aleksejyanover.github.io/uchi-bot</a>
+    <br>Использование автоматизации может нарушать правила сайта uchi.ru — делайте на свой страх и риск.
+  </footer>
+</div>
+</body>
+</html>

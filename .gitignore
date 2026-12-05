@@ -1,0 +1,9 @@
+# секреты и рабочие данные — в репозиторий НЕ попадают
+config.json
+session.json
+.venv/
+__pycache__/
+*.pyc
+logs/
+shots/
+*.log

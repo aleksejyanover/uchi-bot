@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.uchi.bot</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/alexey/uchi-bot/run.sh</string>
+  </array>
+
+  <!-- Запуск при входе в систему = «при первом открытии Mac за день» -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/alexey/uchi-bot/logs/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/alexey/uchi-bot/logs/launchd.log</string>
+
+  <!-- Не чаще одного раза в 10 минут, если что-то пошло не так -->
+  <key>ThrottleInterval</key>
+  <integer>600</integer>
+</dict>
+</plist>
